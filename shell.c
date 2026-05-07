@@ -1,4 +1,5 @@
 #include "ghoshell_v2.h"
+#include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -16,6 +17,8 @@ void free_pipeline(Pipeline *p) {
 }
 
 int main(void) {
+  signal(SIGINT, SIG_IGN); // ignore Ctrl+C in parent
+
   char input[MAX_INPUT];
 
   while (1) {
@@ -31,6 +34,11 @@ int main(void) {
     if (p == NULL || p->num_cmds == 0) {
       if (p)
         free_pipeline(p);
+      continue;
+    }
+
+    if (p->cmds[0].args[0] == NULL) {
+      free_pipeline(p);
       continue;
     }
 
