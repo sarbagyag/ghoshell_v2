@@ -135,7 +135,7 @@ sequenceDiagram
 
     note over Child: Hand off to program
     Child->>Kernel: execvp(args[0], args)
-    note over Child: process image replaced; child is gone
+    note over Child: process image replaced — child is gone
 
     Parent->>Kernel: close all pipe fds (critical — unblocks EOF)
     Parent->>Kernel: wait(NULL) × N
